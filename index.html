@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>Pixcell Services</title>
+<title>Pixcell POS</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 </head>
 <body>
 <div id="bar" hidden></div>
-<header><h1>Pixcell Services</h1><button id="out" class="link" hidden>Keluar</button></header>
+<header><h1>Pixcell POS</h1><button id="out" class="link" hidden>Keluar</button></header>
 
 <section id="login" hidden>
   <form id="loginForm">
@@ -25,40 +25,44 @@
   <section id="home">
     <div class="chips" id="period"></div>
     <div class="row" id="custom" hidden><input type="date" id="from" aria-label="Dari"><input type="date" id="to" aria-label="Sampai"></div>
-    <div class="hero">
-      <span>Profit</span><strong id="profit"></strong><small id="profitCmp"></small>
-      <div class="chips" id="mode"></div>
-    </div>
+    <div class="hero"><span>Profit</span><strong id="profit"></strong><small id="profitCmp"></small></div>
     <div class="row">
-      <div class="card">Pemasukan<b id="inc"></b><small id="incCmp"></small></div>
+      <div class="card">Omzet jasa<b id="inc"></b><small id="incCmp"></small></div>
       <div class="card">Modal<b id="exp"></b><small id="expCmp"></small></div>
     </div>
     <div id="charts"></div>
   </section>
 
   <section id="hist" hidden>
-    <input id="q" type="search" placeholder="Cari keterangan…">
-    <div class="row"><select id="ftype" aria-label="Jenis"></select><select id="fcat" aria-label="Kategori"></select></div>
+    <input id="q" type="search" placeholder="Cari pelanggan, tipe HP, kerusakan…">
+    <div class="row"><select id="fpay" aria-label="Metode bayar"><option value="">Semua metode</option><option>Tunai</option><option>Transfer</option></select></div>
     <div class="row"><input type="date" id="hfrom" aria-label="Dari"><input type="date" id="hto" aria-label="Sampai"></div>
     <div id="list"></div>
   </section>
 
   <nav>
     <button data-tab="home" class="on">Ringkasan</button>
-    <button id="add" aria-label="Tambah transaksi">+ Tambah</button>
+    <button id="add" aria-label="Transaksi baru">+ Transaksi</button>
     <button data-tab="hist">Riwayat</button>
   </nav>
 </main>
 
 <dialog id="dlg">
   <form id="form" novalidate>
-    <div class="chips" id="types"></div>
-    <label>Nominal<input id="amount" inputmode="numeric" placeholder="Rp 0" autocomplete="off"></label>
-    <div class="chips" id="cats"></div>
-    <label>Keterangan (wajib)<input id="note" list="notes" placeholder="Pergantian LCD iPhone 11" maxlength="300"></label>
+    <label>Jenis kerusakan / pekerjaan (wajib)<input id="note" list="notes" placeholder="Ganti LCD" maxlength="300" autocomplete="off"></label>
     <datalist id="notes"></datalist>
-    <label id="costBox">Modal sparepart (opsional)<input id="cost" inputmode="numeric" placeholder="Rp 0" autocomplete="off"></label>
-    <label>Tanggal<input type="date" id="date"></label>
+    <div class="row">
+      <label>Harga jasa<input id="amount" inputmode="numeric" placeholder="Rp 0" autocomplete="off"></label>
+      <label>Modal<input id="cost" inputmode="numeric" placeholder="Rp 0" autocomplete="off"></label>
+    </div>
+    <p class="pp" id="pp"></p>
+    <div class="row">
+      <label>Pelanggan<input id="cust" maxlength="100" autocomplete="off"></label>
+      <label>Tipe HP<input id="phone" list="phones" placeholder="iPhone 11" maxlength="100" autocomplete="off"></label>
+    </div>
+    <datalist id="phones"></datalist>
+    <div class="chips" id="pay"></div>
+    <label>Tanggal transaksi<input type="date" id="date"></label>
     <button class="primary" id="saveBtn">Simpan</button>
     <div class="row"><button type="button" class="link" id="close">Batal</button><button type="button" class="link danger" id="del">Hapus</button></div>
     <p id="err" role="alert"></p>

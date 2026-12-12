@@ -50,3 +50,4 @@ dialog::backdrop{background:#17163a66}
 #bar{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--a),var(--b),var(--a));animation:load 1s infinite alternate;z-index:9}
 @keyframes load{from{opacity:.3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pp{font-weight:800;color:var(--a);margin:2px 0 6px}.item b{text-align:right}
